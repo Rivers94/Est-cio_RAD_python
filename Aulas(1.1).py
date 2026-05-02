@@ -64,9 +64,8 @@ def conversor():
             iene()
         elif escolha_conver == 5:
             main()
-        type_slowly("ESPERE PARA MAIS ATUALIZAÇÕES DO SOFTWARE :D ...", 0.01)
     except:
-        type_slowly("Error! Não foi indenficado a sua resposta... voltando reiniciando sistema CONVERSOR MONETÁRIO...", 0.01)
+        type_slowly("Error! Não foi idenficado a sua resposta... voltando reiniciando sistema CONVERSOR MONETÁRIO...", 0.01)
         conversor()
 def game():
     def historia():
@@ -592,14 +591,18 @@ def main():
     print("    BEM VINDO AO PROGRAMA UNIPY!!\n     o universo em python ;)   ")
 
     type_slowly(painel,0.1)
-    escolha = int(input("R: "))
-    if escolha == 1:
-        calculadora()
-    elif escolha == 2:
-        game()
-    elif escolha == 3:
-        conversor()
-    elif escolha == 4:
-        editor_texto.main()
+    try:    
+        escolha = int(input("R: "))
+        if escolha == 1:
+            calculadora()
+        elif escolha == 2:
+            game()
+        elif escolha == 3:
+            conversor()
+        elif escolha == 4:
+            editor_texto.main()
+    except:
+        type_slowly("Error! Não identificamos sua resposta, digite um número inteiro (ex: 1, 2, 3 ...)", 0.01)
+        main()       
 if __name__ == "__main__":
     main()
